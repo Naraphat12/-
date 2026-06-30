@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Future Plan & Calendar Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app">
+    <header class="app-header">
+      <div class="title-group">
+        <h1 id="month-title" class="month-title"></h1>
+        <div class="nav-buttons">
+          <button id="prev-btn" class="icon-btn" aria-label="เดือนก่อนหน้า">&#8249;</button>
+          <button id="next-btn" class="icon-btn" aria-label="เดือนถัดไป">&#8250;</button>
+          <button id="today-btn" class="outline-btn">วันนี้</button>
+        </div>
+      </div>
+      <button id="add-task-btn" class="primary-btn">+ เพิ่มแผนงาน</button>
+    </header>
+
+    <p id="status-banner" class="status-banner hidden"></p>
+
+    <section class="layout">
+      <div class="calendar-card">
+        <div class="weekday-row">
+          <span>จ.</span><span>อ.</span><span>พ.</span><span>พฤ.</span><span>ศ.</span><span>ส.</span><span>อา.</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </div>
+
+      <aside class="day-panel">
+        <div class="day-panel-header">
+          <div>
+            <p class="day-panel-label">แผนงานวันที่</p>
+            <p id="selected-date-title" class="day-panel-date"></p>
+          </div>
+          <div id="day-progress-ring" class="progress-ring-wrap"></div>
+        </div>
+        <div id="day-task-list" class="day-task-list"></div>
+        <button id="day-add-btn" class="dashed-btn">+ เพิ่มแผนงานสำหรับวันนี้</button>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Modal เพิ่ม/แก้ไขแผนงาน -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">เพิ่มแผนงานใหม่</h2>
+        <button id="modal-close-btn" class="icon-btn" aria-label="ปิด">&times;</button>
+      </div>
+
+      <form id="task-form">
+        <label class="field-label" for="field-title">ชื่อหัวข้อ</label>
+        <input id="field-title" class="field-input" type="text" placeholder="เช่น ออกกำลังกาย 30 นาที" required />
+        <p id="title-error" class="field-error hidden"></p>
+
+        <label class="field-label" for="field-description">รายละเอียด (ไม่บังคับ)</label>
+        <textarea id="field-description" class="field-input" rows="3" placeholder="รายละเอียดเพิ่มเติม..."></textarea>
+
+        <label class="field-label" for="field-date">วันที่</label>
+        <input id="field-date" class="field-input" type="date" required />
+
+        <label class="field-label">ระดับความสำคัญ</label>
+        <div id="priority-group" class="segmented-group"></div>
+
+        <label class="field-label">หมวดหมู่</label>
+        <div id="category-group" class="segmented-group two-col"></div>
+
+        <div class="modal-footer">
+          <button type="button" id="delete-btn" class="danger-outline-btn hidden">ลบแผนงาน</button>
+          <div class="modal-footer-right">
+            <button type="button" id="cancel-btn" class="ghost-btn">ยกเลิก</button>
+            <button type="submit" id="save-btn" class="primary-btn">บันทึก</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
